@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BhipDo • DigitalHub</title>
+  <script src="[cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)">
+  <style>
+    @import url('[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap)');
+    
+    :root {
+      --primary: #10b981;
+    }
+    
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+    
+    .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 600;
+    }
+
+    .ship-card {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .section-header {
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .nav-active {
+      color: #10b981;
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 2.75rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      animation: pulse 2s infinite;
+    }
+
+    .dashboard-grid {
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vessel-image {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+    }
+
+    .progress-bar {
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .activity-item {
+      transition: all 0.2s ease;
+    }
+
+    .quick-action {
+      transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    .quick-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    .fleet-item {
+      transition: all 0.2s ease;
+    }
+
+    .map-placeholder {
+      background: linear-gradient(#111827, #0f172a);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white">
+  <!-- Header -->
+  <header class="border-b border-zinc-800 bg-zinc-900 sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 bg-emerald-500 flex items-center justify-center rounded-2xl">
+          <i class="fa-solid fa-ship text-white text-xl"></i>
+        </div>
+        <div>
+          <span class="font-bold text-2xl tracking-tighter">BhipDo</span>
+          <span class="text-emerald-400 text-xs font-medium tracking-[2px] block -mt-1">DIGITALHUB</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex items-center gap-x-9 text-sm">
+        <a href="#" class="nav-active">Overview</a>
+        <a href="#" class="hover:text-emerald-400 transition-colors">Issues</a>
+        <a href="#" class="hover:text-emerald-400 transition-colors">Documents</a>
+        <a href="#" class="hover:text-emerald-400 transition-colors">Analytics</a>
+        <a href="#" class="hover:text-emerald-400 transition-colors">Crew</a>
+      </nav>
+
+      <div class="flex items-center gap-x-4">
+        <div class="flex items-center gap-x-3">
+          <div class="w-9 h-9 bg-zinc-700 rounded-full overflow-hidden ring-2 ring-zinc-800">
+            <img src="[i.pravatar.cc](https://i.pravatar.cc/36)" alt="User avatar" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <button onclick="contactSupport()"
+          class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 transition-all font-semibold rounded-2xl text-sm flex items-center gap-x-2">
+          <span>Get in Touch</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-screen-2xl mx-auto px-8 py-8">
+    <!-- Header Section -->
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h1 class="section-header">Active Vessel</h1>
+        <p class="text-emerald-400 text-3xl font-semibold tracking-tighter mt-1">MV Kota Hidayah</p>
+      </div>
+      <div class="text-right">
+        <div class="text-sm text-zinc-400">ETA to Destination</div>
+        <div class="text-4xl font-semibold text-emerald-400 tabular-nums">36h 20m</div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Vessel Hero Card -->
+      <div class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden">
+        <div class="relative h-[320px]">
+          <!-- Ship Image -->
+          <img 
+            src="[images.unsplash.com](https://images.unsplash.com/photo-1620121692029-d098d1c5a5c9)" 
+            alt="MV Kota Hidayah" 
+            class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+          
+          <!-- Status Badge -->
+          <div class="absolute top-6 left-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-black/70 rounded-full text-sm backdrop-blur-md">
+              <div class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse"></div>
+              <span class="font-medium">On Route</span>
+            </div>
+          </div>
+
+          <!-- Vessel Info -->
+          <div class="absolute bottom-6 left-6">
+            <div class="font-semibold text-3xl">MV Kota Hidayah</div>
+            <div class="flex items-center gap-2 text-zinc-300 mt-1.5">
+              <i class="fa-solid fa-map-marker-alt"></i>
+              <span>Strait of Malacca • M-2 Route</span>
+            </div>
+          </div>
+
+          <!-- Last Updated -->
+          <div class="absolute top-6 right-6 bg-black/70 px-5 py-3 rounded-2xl backdrop-blur-md">
+            <div class="text-[10px] text-zinc-400">Last Updated</div>
+            <div id="last-updated" class="font-mono text-xl font-semibold">14:38 WIB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work Progress KPI -->
+      <div class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+        <h3 class="font-semibold text-lg mb-6">Work Progress KPI</h3>
+        
+        <!-- Circular Progress -->
+        <div class="flex justify-center">
+          <div class="relative w-44 h-44">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#27251f" stroke-width="14"/>
+              <circle 
+                cx="60" cy="60" r="52" 
+                fill="none" 
+                stroke="#10b981" 
+                stroke-width="14" 
+                stroke-dasharray="326.73" 
+                stroke-dashoffset="81.68"
+                stroke-linecap="round"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div class="text-[3.5rem] font-bold text-emerald-400 tabular-nums">75</div>
+              <div class="text-2xl text-emerald-400 -mt-3">%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mt-6">
+          <div>
+            <div class="text-4xl font-bold tabular-nums">142</div>
+            <div class="text-sm text-zinc-400 mt-1">Hours This Month</div>
+          </div>
+          <div>
+            <div class="text-4xl font-bold text-emerald-400 tabular-nums">8</div>
+            <div class="text-sm text-zinc-400 mt-1">Tasks Remaining</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fleet Status -->
+      <div class="lg:col-span-4 bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+        <h3 class="font-semibold mb-4 flex items-center gap-x-2.5">
+          <i class="fa-solid fa-ship text-emerald-400"></i> 
+          <span>Fleet Status</span>
+        </h3>
+        
+        <div class="space-y-3" id="fleet-list">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Document Workflow -->
+      <div class="lg:col-span-4 bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+        <h3 class="font-semibold mb-4">Doc Workflow</h3>
+        <div class="space-y-4" id="documents-list">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Live Activity Log -->
+      <div class="lg:col-span-4 bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-semibold flex items-center gap-2">
+            Live Activity Log 
+            <span class="px-2.5 py-0.5 text-xs font-medium bg-emerald-900 text-emerald-400 rounded-full">LIVE</span>
+          </h3>
+        </div>
+        
+        <div id="activity-log" class="space-y-[15px] text-sm max-h-[190px] overflow-y-auto pr-1">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Route Tracker -->
+      <div class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+        <div class="flex justify-between items-baseline mb-4">
+          <h3 class="font-semibold">Route Tracker</h3>
+          <div class="text-sm text-emerald-400">Strait of Malacca → Singapore</div>
+        </div>
+        
+        <div class="bg-zinc-950 h-80 rounded-2xl relative overflow-hidden border border-zinc-800" id="route-map">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center">
+              <i class="fa-solid fa-map text-6xl text-zinc-600 mb-3"></i>
+              <p class="text-zinc-400">Interactive Route Map</p>
+              <p class="text-xs text-zinc-500 mt-1">Leaflet / Mapbox ready</p>
+            </div>
+          </div>
+          <!-- Fake route elements -->
+          <div class="absolute bottom-12 left-[32%] w-[34%] h-[3px] bg-emerald-400"></div>
+          <div class="absolute bottom-11 left-[32%] w-3.5 h-3.5 bg-emerald-400 rounded-full"></div>
+          <div class="absolute bottom-11 right-[28%] w-3.5 h-3.5 bg-yellow-400 rounded-full ring-2 ring-yellow-600"></div>
+        </div>
+      </div>
+
+      <!-- Quick Actions + Stats -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Mini Stats -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+            <div class="text-emerald-400 text-[2.1rem] font-bold">2,847</div>
+            <div class="text-sm text-zinc-400 mt-0.5">Total Operations</div>
+          </div>
+          <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+            <div class="text-orange-400 text-[2.1rem] font-bold">384</div>
+            <div class="text-sm text-zinc-400 mt-0.5">Active Crews</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+          <h3 class="font-semibold mb-4">Quick Actions</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <button onclick="newWDR()" 
+              class="quick-action flex flex-col items-center justify-center gap-y-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 p-6 rounded-2xl">
+              <i class="fa-solid fa-file-alt text-emerald-400 text-2xl"></i>
+              <span class="font-medium text-sm">New WDR</span>
+            </button>
+            
+            <button onclick="uploadDocument()" 
+              class="quick-action flex flex-col items-center justify-center gap-y-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 p-6 rounded-2xl">
+              <i class="fa-solid fa-upload text-emerald-400 text-2xl"></i>
+              <span class="font-medium text-sm">Upload Doc</span>
+            </button>
+            
+            <button onclick="crewLog()" 
+              class="quick-action flex flex-col items-center justify-center gap-y-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 p-6 rounded-2xl">
+              <i class="fa-solid fa-users text-emerald-400 text-2xl"></i>
+              <span class="font-medium text-sm">Crew Log</span>
+            </button>
+            
+            <button onclick="showAnalytics()" 
+              class="quick-action flex flex-col items-center justify-center gap-y-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 p-6 rounded-2xl">
+              <i class="fa-solid fa-chart-bar text-emerald-400 text-2xl"></i>
+              <span class="font-medium text-sm">Analytics</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dummy Data
+    const fleet = [
+      { name: "MV Kota Hidayah", status: "On Route", progress: 85 },
+      { name: "MV Pelita Suarantara", status: "At Port", progress: 100 },
+      { name: "MV Samudra Jaya", status: "On Route", progress: 45 },
+      { name: "MV Dahai Express", status: "Maintenance", progress: 20 }
+    ];
+
+    const documents = [
+      { name: "Bill of Lading", progress: 85 },
+      { name: "Cargo Manifest", progress: 92 },
+      { name: "Safety Certificate", progress: 100 },
+      { name: "Crew Documents", progress: 65 },
+      { name: "Port Clearance", progress: 40 }
+    ];
+
+    let activities = [
+      { time: "14:22", action: "WDR was Submitted", detail: "Chief Officer - Andi" },
+      { time: "13:45", action: "Cargo Hold Inspection", detail: "Engineer - Budi" },
+      { time: "13:10", action: "Safety Drill Logged", detail: "Captain - Rahman" },
+      { time: "12:55", action: "Port Clearance Requested", detail: "Port Authority" }
+    ];
+
+    // Render Fleet
+    function renderFleet() {
+      const container = document.getElementById('fleet-list');
+      container.innerHTML = '';
+
+      fleet.forEach(ship => {
+        const div = document.createElement('div');
+        div.className = `fleet-item flex items-center justify-between bg-zinc-800 rounded-2xl px-4 py-[13px]`;
+        
+        let statusColor = 'text-emerald-400';
+        if (ship.status === 'At Port') statusColor = 'text-blue-400';
+        else if (ship.status === 'Maintenance') statusColor = 'text-orange-400';
+
+        div.innerHTML = `
+          <div>
+            <div class="font-medium">${ship.name}</div>
+            <div class="text-xs ${statusColor}">${ship.status}</div>
+          </div>
+          <div class="text-right">
+            <div class="font-medium text-emerald-400">${ship.progress}%</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Render Documents
+    function renderDocuments() {
+      const container = document.getElementById('documents-list');
+      container.innerHTML = '';
+
+      documents.forEach(doc => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <div class="flex justify-between text-xs mb-1.5">
+            <span>${doc.name}</span>
+            <span class="text-emerald-400">${doc.progress}%</span>
+          </div>
+          <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+            <div class="h-2 bg-emerald-500 rounded-full progress-bar" style="width: ${doc.progress}%"></div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Render Activity Log
+    function renderActivities() {
+      const container = document.getElementById('activity-log');
+      container.innerHTML = '';
+
+      activities.forEach((act, i) => {
+        const div = document.createElement('div');
+        div.className = `flex gap-x-4 activity-item`;
+        div.innerHTML = `
+          <div class="font-mono text-xs text-zinc-500 w-11 flex-shrink-0 pt-0.5">${act.time}</div>
+          <div>
+            <div class="font-medium">${act.action}</div>
+            <div class="text-xs text-zinc-400">${act.detail}</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Add new activity (demo)
+    function addNewActivity(action, detail) {
+      const now = new Date();
+      const hours = now.getHours().toString().padStart(2, '0');
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      
+      activities.unshift({
+        time: `${hours}:${minutes}`,
+        action: action,
+        detail: detail
+      });
+
+      if (activities.length > 5) {
+        activities.pop();
+      }
+
+      renderActivities();
+    }
+
+    // Clock update
+    function updateClock() {
+      const clockEl = document.getElementById('last-updated');
+      
+      setInterval(() => {
+        const now = new Date();
+        const time = now.toLocaleTimeString('id-ID', { 
+          hour: '2-digit', 
+          minute: '2-digit',
+          hour12: false 
+        });
+        clockEl.textContent = `${time} WIB`;
+      }, 60000);
+    }
+
+    // Action Buttons
+    function newWDR() {
+      const modal = document.createElement('div');
+      modal.className = `fixed inset-0 bg-black/70 flex items-center justify-center z-[100]`;
+      modal.innerHTML = `
+        <div class="bg-zinc-900 rounded-3xl w-full max-w-md p-7 border border-zinc-800 m-4">
+          <h3 class="font-semibold text-xl mb-1">Create New WDR</h3>
+          <p class="text-zinc-400 text-sm mb-6">Submit a new Work Daily Report</p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm mb-1.5 text-zinc-400">Report Title</label>
+              <input type="text" value="Daily Operations - 02 June" class="w-full bg-zinc-800 px-4 py-3 rounded-2xl border border-zinc-700 text-sm">
+            </div>
+            
+            <div>
+              <label class="block text-sm mb-1.5 text-zinc-400">Description</label>
+              <textarea class="w-full h-24 px-4 py-3 bg-zinc-800 border border-zinc-700 text-sm rounded-2xl resize-y">Normal voyage operations. No incidents reported.</textarea>
+            </div>
+          </div>
+          
+          <div class="flex gap-3 mt-8">
+            <button onclick="this.closest('.fixed').remove()" 
+              class="flex-1 py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 font-medium">Cancel</button>
+            <button onclick="submitWDR(this)" 
+              class="flex-1 py-3 rounded-2xl bg-emerald-500 font-semibold">Submit WDR</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function submitWDR(element) {
+      const modal = element.closest('.fixed');
+      modal.remove();
+      addNewActivity("WDR was Submitted", "Chief Officer - Andi");
+      
+      // Success toast
+      showToast("WDR submitted successfully");
+    }
+
+    function uploadDocument() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.onchange = () => {
+        if (input.files.length > 0) {
+          showToast(`${input.files[0].name} uploaded`);
+          addNewActivity("Document Uploaded", input.files[0].name);
+        }
+      };
+      input.click();
+    }
+
+    function crewLog() {
+      addNewActivity("Crew Log Updated", "Captain - Rahman");
+      window.location.hash = '#crew';
+    }
+
+    function showAnalytics() {
+      const btn = document.createElement('div');
+      btn.style.cssText = 'position:fixed; bottom:30px; left:50%; transform:translateX(-50%);';
+      btn.innerHTML = `
+        <div class="bg-zinc-800 px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 border border-zinc-700">
+          <span>Analytics dashboard in development</span>
+        </div>
+      `;
+      document.body.appendChild(btn);
+      setTimeout(() => btn.remove(), 2500);
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.style.cssText = `position:fixed; bottom:30px; left:50%; transform:translate(-50%, 0);`;
+      toast.innerHTML = `
+        <div class="bg-zinc-800 text-white px-5 py-3.5 rounded-3xl border border-zinc-700 flex items-center shadow-lg gap-3">
+          <i class="fa-solid fa-check-circle text-emerald-400"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.transition = 'all 0.3s ease';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2200);
+    }
+
+    function contactSupport() {
+      const modal = document.createElement('div');
+      modal.className = `fixed inset-0 z-[200] bg-black/70 flex items-center justify-center`;
+      modal.innerHTML = `
+        <div class="bg-zinc-900 mx-4 max-w-sm w-full p-7 rounded-3xl border border-zinc-800">
+          <h3 class="font-bold text-xl mb-3">Contact Maritime Support</h3>
+          <p class="text-sm text-zinc-400">Our maritime operations team is available 24/7.</p>
+          
+          <div class="mt-6 space-y-2">
+            <a href="#" class="block px-5 py-3 hover:bg-zinc-800 rounded-2xl text-sm border border-zinc-700">support@bhipdo.com</a>
+            <a href="#" class="block px-5 py-3 hover:bg-zinc-800 rounded-2xl text-sm border border-zinc-700">+62 812-XXXX-XXXX</a>
+          </div>
+        </div>
+      `;
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+      document.body.appendChild(modal);
+    }
+
+    // Initialize everything
+    function init() {
+      renderFleet();
+      renderDocuments();
+      renderActivities();
+      updateClock();
+
+      // Demo: add random activity every 40 seconds
+      setInterval(() => {
+        const randomActivities = [
+          { action: "Position Report Sent", detail: "Master - Rahman" },
+          { action: "Fuel Report Logged", detail: "Chief Engineer - Budi" },
+          { action: "Weather Update Received", detail: "System" }
+        ];
+        
+        const random = randomActivities[Math.floor(Math.random() * randomActivities.length)];
+        addNewActivity(random.action, random.detail);
+      }, 40000);
+    }
+
+    // Start the app
+    window.onload = init;
+  </script>
+</body>
+</html>
